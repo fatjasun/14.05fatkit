@@ -1,6 +1,5 @@
-# PS4 14.05 WebKit host (fork)
-
-**Discord (help / chat / updates): https://discord.gg/vQj4yzU266**
+# PS4 14.05 WebKit host
+*https://discord.gg/tXMZmU5NE2
 
 Fork of [mansoor0x/exlpo](https://github.com/mansoor0x/exlpo).
 All exploit code and the original page are by **mansoor0x** (X: [@ZeroMan_1](https://x.com/ZeroMan_1)).
