@@ -1,6 +1,12 @@
 # PS4 14.05 WebKit host
 *https://discord.gg/tXMZmU5NE2
-
+thanks to the guys for all the help 
+@Natevtih 
+@Professor_Fella 
+@Fatapotamis_ 
+@DanielMakesKits 
+@DrasticRage_
+@DevOps13337
 Fork of [mansoor0x/exlpo](https://github.com/mansoor0x/exlpo).
 All exploit code and the original page are by **mansoor0x** (X: [@ZeroMan_1](https://x.com/ZeroMan_1)).
 The GoldHEN payload (`goldhen.bin`) is by **SiSTRo** (GoldHEN 2.4b19.2).
