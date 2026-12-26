@@ -9,47 +9,178 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>webkit 14.05</title>
+<title>PS4 9.00 - 14.05 Jailbreak</title>
 <style>
-
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;background:#000;color:#eee}
-body{font:13px/1.55 "Courier New",monospace;display:flex;flex-direction:column;overflow:hidden}
-#hdr{padding:14px 18px;border-bottom:1px solid #292929;background:#000;display:flex;align-items:center;gap:12px;flex:0 0 auto}
-#hdr b{font-size:14px;font-weight:400;letter-spacing:2px;color:#fff}
-#hdr span{font-size:11px;letter-spacing:1px;color:#888}
-#hdr .st{margin-left:auto;font-size:11px;letter-spacing:1px;color:#aaa}
-#hdr .st.ok{color:#fff}
-#hdr .st.bad{color:#f66}
-#hdr .st.run{color:#ddd}
-#log{flex:1 1 auto;overflow-y:auto;padding:16px 18px;white-space:pre-wrap;word-break:break-word;font-size:12px;line-height:1.7;color:#ddd}
-#log .ok{color:#fff}
-#log .bad{color:#ff7777}
-#log .warn{color:#bbb}
-#log .dim{color:#666}
-#bar{height:1px;background:#222;flex:0 0 1px}
-#bar i{display:block;height:100%;width:0;background:#ddd;transition:width .3s}
-#bar.bad i{background:#f66}
-#bar.ok i{background:#fff}
-#foot{padding:10px 18px;border-top:1px solid #292929;background:#000;flex:0 0 auto;color:#777;font-size:11px;letter-spacing:1px}#foot a{color:#9cf;text-decoration:underline}
-#b{display:block;width:100%;margin:12px 0 0;padding:16px 12px;background:#111;color:#fff;border:1px solid #555;border-radius:0;font:700 15px/1 "Courier New",monospace;letter-spacing:4px;cursor:pointer}
-#b:active{background:#fff;color:#000}
-#b.off,#b:disabled{opacity:.35;cursor:default}
+@font-face{font-family:"Pricedown";src:url("pricedown.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+*{margin:0;padding:0;-webkit-box-sizing:border-box;box-sizing:border-box}
+html,body{height:100%}
+body{
+  font:16px/1.4 "Segoe UI","SF Pro Display","Helvetica Neue",system-ui,sans-serif;
+  color:#fff3e0;min-height:100%;overflow:hidden;position:relative;
+  background:#1a0b3d;
+  background:-webkit-linear-gradient(top,#160a36 0%,#34105e 30%,#7b1a6b 52%,#e0357a 70%,#ff7a3d 86%,#ffd34d 100%);
+  background:linear-gradient(180deg,#160a36 0%,#34105e 30%,#7b1a6b 52%,#e0357a 70%,#ff7a3d 86%,#ffd34d 100%);
+}
+.sun{
+  position:fixed;left:50%;bottom:4vh;width:52vmin;height:52vmin;margin-left:-26vmin;
+  border-radius:50%;z-index:0;pointer-events:none;
+  background:#ffd34d;
+  background:-webkit-linear-gradient(top,#fff08a 0%,#ffb347 45%,#ff5a8a 80%,#ff2d95 100%);
+  background:linear-gradient(180deg,#fff08a 0%,#ffb347 45%,#ff5a8a 80%,#ff2d95 100%);
+  -webkit-box-shadow:0 0 90px 10px rgba(255,90,138,.65);box-shadow:0 0 90px 10px rgba(255,90,138,.65);
+  opacity:.9;
+}
+.palm{
+  position:fixed;bottom:0;z-index:0;pointer-events:none;
+  width:min(34vmin,300px);height:auto;fill:#12052b;opacity:.92;
+}
+.palm.pl{left:0}
+.palm.pr{right:0;-webkit-transform:scaleX(-1);transform:scaleX(-1)}
+.wrap{
+  position:relative;z-index:1;
+  display:-webkit-box;display:-webkit-flex;display:flex;
+  -webkit-flex-direction:column;flex-direction:column;
+  height:100%;padding:1.1rem 1.5rem .8rem;
+}
+.ver-pill{
+  position:fixed;top:1rem;right:1.5rem;z-index:30;
+  padding:.38rem 1.05rem;border-radius:999px;
+  background:rgba(16,6,38,.85);border:2px solid #ff3d9a;color:#ffd34d;
+  font:400 1.25rem/1.2 "Pricedown","Arial Black",Impact,sans-serif;letter-spacing:.04em;
+  -webkit-box-shadow:0 0 14px rgba(255,61,154,.7);box-shadow:0 0 14px rgba(255,61,154,.7);
+}
+.main{
+  -webkit-box-flex:1;-webkit-flex:1 1 auto;flex:1 1 auto;min-height:0;
+  display:-webkit-box;display:-webkit-flex;display:flex;
+  -webkit-justify-content:center;justify-content:center;
+  width:100%;max-width:960px;margin:0 auto;
+}
+#homeCard{
+  -webkit-box-flex:1;-webkit-flex:1 1 auto;flex:1 1 auto;min-height:0;width:100%;
+  padding:1.1rem 2.2rem 1rem;text-align:center;
+  background:rgba(18,6,42,.84);
+  border:2px solid #ff3d9a;border-radius:26px;
+  -webkit-box-shadow:0 0 0 1px rgba(255,211,77,.35),0 0 34px rgba(255,61,154,.55),inset 0 0 60px rgba(123,26,107,.35);
+  box-shadow:0 0 0 1px rgba(255,211,77,.35),0 0 34px rgba(255,61,154,.55),inset 0 0 60px rgba(123,26,107,.35);
+  display:-webkit-box;display:-webkit-flex;display:flex;
+  -webkit-flex-direction:column;flex-direction:column;
+}
+.brand{
+  display:-webkit-box;display:-webkit-flex;display:flex;
+  -webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;
+}
+.brand .bn{
+  display:block;font:400 2.5rem/1 "Pricedown","Arial Black",Impact,sans-serif;
+  letter-spacing:.03em;text-transform:uppercase;color:#fff;line-height:1;text-align:center;
+  text-shadow:0 0 16px rgba(255,211,77,.55);
+}
+.brand .bn small{display:block;margin-top:.35rem;font:800 .72rem/1.2 "Segoe UI",system-ui,sans-serif;letter-spacing:.28em;color:#ffb3d9}
+.home-title{
+  font:400 4rem/1 "Pricedown","Arial Black",Impact,sans-serif;
+  letter-spacing:.01em;margin-top:.45rem;text-transform:uppercase;
+  color:#ffd34d;
+  background:-webkit-linear-gradient(92deg,#ffd34d 0%,#ff9a3d 38%,#ff3d9a 78%,#ff6ad5 100%);
+  background:linear-gradient(92deg,#ffd34d 0%,#ff9a3d 38%,#ff3d9a 78%,#ff6ad5 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  -webkit-filter:drop-shadow(0 0 12px rgba(255,61,154,.8));filter:drop-shadow(0 0 12px rgba(255,61,154,.8));
+}
+.home-div{
+  display:-webkit-box;display:-webkit-flex;display:flex;
+  -webkit-align-items:center;align-items:center;
+  -webkit-justify-content:center;justify-content:center;
+  margin:.5rem auto .8rem;
+}
+.home-div i{display:block;width:140px;height:2px;border-radius:2px;
+  background:#ff3d9a;background:-webkit-linear-gradient(left,rgba(255,61,154,0),#ff3d9a);
+  background:linear-gradient(90deg,rgba(255,61,154,0),#ff3d9a);}
+.home-div i:last-child{-webkit-transform:scaleX(-1);transform:scaleX(-1)}
+.home-div b{display:block;margin:0 .6rem;color:#ffd34d;font-size:18px;line-height:1;
+  text-shadow:0 0 10px rgba(255,211,77,.85)}
+#b{
+  display:block;width:100%;max-width:34rem;margin:0 auto;border:0;border-radius:999px;
+  background:#ff3d9a;
+  background:-webkit-linear-gradient(92deg,#ffd34d 0%,#ff8a3d 45%,#ff2d95 100%);
+  background:linear-gradient(92deg,#ffd34d 0%,#ff8a3d 45%,#ff2d95 100%);
+  color:#16052f;font:400 2.9rem/1 "Pricedown","Arial Black",Impact,sans-serif;
+  letter-spacing:.04em;text-transform:uppercase;padding:.95rem 3rem;cursor:pointer;
+  -webkit-box-shadow:0 0 26px rgba(255,61,154,.75),0 6px 0 rgba(90,10,70,.9);
+  box-shadow:0 0 26px rgba(255,61,154,.75),0 6px 0 rgba(90,10,70,.9);
+}
+#b:active{-webkit-transform:translateY(3px);transform:translateY(3px);
+  -webkit-box-shadow:0 0 20px rgba(255,61,154,.75),0 3px 0 rgba(90,10,70,.9);
+  box-shadow:0 0 20px rgba(255,61,154,.75),0 3px 0 rgba(90,10,70,.9);}
+#b.off,#b:disabled{opacity:.5;cursor:default;-webkit-box-shadow:none;box-shadow:none}
+#hdr{
+  display:-webkit-box;display:-webkit-flex;display:flex;
+  -webkit-flex-wrap:wrap;flex-wrap:wrap;
+  -webkit-justify-content:center;justify-content:center;
+  margin:.85rem auto .55rem;
+}
+#hdr span,#hdr .st{
+  margin:.2rem .3rem;padding:.35rem 1rem;border-radius:999px;
+  background:rgba(255,61,154,.14);border:1.5px solid #ff3d9a;
+  font-size:.95rem;font-weight:800;letter-spacing:.06em;color:#ffd34d;
+}
+#hdr .st.ok{color:#16052f;border-color:#ffd34d;background:#ffd34d}
+#hdr .st.bad{color:#fff;border-color:#ff5252;background:rgba(255,82,82,.35)}
+#hdr .st.run{color:#16052f;border-color:#ff8a3d;background:#ff8a3d}
+#bar{height:4px;width:100%;max-width:34rem;margin:0 auto .6rem;background:rgba(255,255,255,.12);border-radius:4px;overflow:hidden;-webkit-flex:0 0 auto;flex:0 0 auto}
+#bar i{display:block;height:100%;width:0;background:#ffd34d;background:-webkit-linear-gradient(left,#ffd34d,#ff3d9a);background:linear-gradient(90deg,#ffd34d,#ff3d9a);transition:width .3s}
+#bar.ok i{background:#ffd34d}
+#bar.bad i{background:#ff5252}
+#log{
+  -webkit-box-flex:1;-webkit-flex:1 1 auto;flex:1 1 auto;min-height:4rem;overflow-y:auto;
+  padding:.6rem .9rem;text-align:left;white-space:pre-wrap;word-break:break-word;
+  background:rgba(8,2,20,.86);border:1.5px solid rgba(255,61,154,.55);border-radius:16px;
+  font:13px/1.6 "Courier New",monospace;color:#ffe9c7;
+}
+#log .ok{color:#ffd34d}
+#log .bad{color:#ff6b6b}
+#log .warn{color:#ff9f43}
+#log .dim{color:#c9a7e6}
+#foot{margin-top:.7rem;-webkit-flex:0 0 auto;flex:0 0 auto;text-align:center;color:#fff3e0;font:800 .9rem/1.4 "Segoe UI",system-ui,sans-serif;text-shadow:0 1px 6px rgba(10,0,30,.9)}
+#foot a{color:#ffd34d;text-decoration:none}
 #btn-hen,#payload-select,#btn-log{display:none!important}
 #msg,#out{display:none!important}
-
+@media (max-width:900px){.home-title{font-size:2.8rem}#b{font-size:2rem}.brand .bn{font-size:1.8rem}}
 </style>
 </head>
 <body>
-<div id="hdr">
-  <b>OUTPUT</b>
-  <span id="hdr-fw">PS4 9.00 - 14.05</span>
-  <div id="hdr-st" class="st">READY</div>
+<div class="sun" aria-hidden="true"></div>
+<svg class="palm pl" viewBox="0 0 200 260" aria-hidden="true">
+  <path d="M96 260 C98 190 104 130 118 84 L128 86 C116 132 112 192 110 260 Z"/>
+  <path d="M122 86 C90 60 50 58 18 78 C54 70 92 78 118 96 Z"/>
+  <path d="M122 86 C120 50 138 18 170 2 C146 28 136 58 130 92 Z"/>
+  <path d="M124 88 C150 60 190 54 200 66 C172 70 148 86 130 100 Z"/>
+  <path d="M120 90 C86 84 44 100 26 124 C52 108 86 100 118 100 Z"/>
+  <path d="M128 90 C150 96 178 120 186 150 C166 126 146 110 128 102 Z"/>
+</svg>
+<svg class="palm pr" viewBox="0 0 200 260" aria-hidden="true">
+  <path d="M96 260 C98 190 104 130 118 84 L128 86 C116 132 112 192 110 260 Z"/>
+  <path d="M122 86 C90 60 50 58 18 78 C54 70 92 78 118 96 Z"/>
+  <path d="M122 86 C120 50 138 18 170 2 C146 28 136 58 130 92 Z"/>
+  <path d="M124 88 C150 60 190 54 200 66 C172 70 148 86 130 100 Z"/>
+  <path d="M120 90 C86 84 44 100 26 124 C52 108 86 100 118 100 Z"/>
+  <path d="M128 90 C150 96 178 120 186 150 C166 126 146 110 128 102 Z"/>
+</svg>
+<div class="wrap">
+  <div class="ver-pill" id="appVer">9.00-14.05</div>
+  <main class="main">
+    <section id="homeCard">
+      <div class="brand"><span class="bn">FATS<small>PS4 Jailbreak Host</small></span></div>
+      <div class="home-title"><span>PS4 9.00 - 14.05 Jailbreak</span></div>
+      <div class="home-div"><i></i><b>&#9670;</b><i></i></div>
+      <button id="b" type="button">Start</button>
+      <div id="hdr">
+        <span id="hdr-fw">PS4 9.00 - 14.05</span>
+        <div id="hdr-st" class="st">READY</div>
+      </div>
+      <div id="bar"><i id="fill"></i></div>
+      <div id="log"></div>
+    </section>
+  </main>
+  <footer id="foot">© mansoor0x · fix by <a href="https://discord.gg/tXMZmU5NE2" target="_blank" rel="noopener">@Fatapotamis_</a></footer>
 </div>
-<div id="bar"><i id="fill"></i></div>
-<div id="log"></div>
-<button id="b" type="button">START</button>
-<div id="foot">© mansoor0x · fix by <a href="https://discord.gg/tXMZmU5NE2" target="_blank" rel="noopener">@Fatapotamis_</a></div>
 <!-- Hidden compatibility controls: retained for the original script. -->
 <select id="payload-select" disabled><option value="goldhen" selected>GoldHEN</option></select>
 <button id="btn-hen" type="button" disabled>GOLDHEN</button>

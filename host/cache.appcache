@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# ps4 fatkit 9.00-14.05 (rev 50)
+# ps4 fatkit 9.00-14.05 (rev 53)
 
 ./
 src/main.js?v=ghb19
@@ -28,6 +28,7 @@ src/userland.js
 src/worker.js
 1405/index.html
 1405/f.ttf
+1405/pricedown.ttf
 1405/goldhen.bin
 1405/rpc_worker.js
 
