@@ -1136,6 +1136,8 @@ function run(){
                     var acCanRetry=false, acAtt=0;
                     try{ acAtt=parseInt(sessionStorage.getItem("x1408s_try")||"0",10)||0; acCanRetry=true; }catch(e){}
                     var qBig=function(x){ return (typeof x==="bigint")?x:BigInt(x||0); };
+                    plog("X1408S-RACE","rvHold=0x"+qBig(rf.rvHold).toString(16)+" rvHold2=0x"+qBig(rf.rvHold2).toString(16)+" rvDel=0x"+qBig(rf.rvDel).toString(16)+" rvDel2=0x"+qBig(rf.rvDel2).toString(16)+" rvCre=0x"+qBig(rf.rvCre).toString(16)+" rvCre2=0x"+qBig(rf.rvCre2).toString(16)+" a8=0x"+qBig(rf.a8).toString(16)+" a10=0x"+qBig(rf.a10).toString(16));
+                    plog("X1408S-RACE-T","dtC="+rf.dtC+" holdMs="+rf.holdMs+" w2Ms="+rf.w2Ms+" evH="+rf.evH+" w2to="+(rf.w2to?1:0)+" hto="+(rf.hto?1:0));
                     var qDoSysCode=function(code,num,a0,a1,a2,a3,a4){
                       var off=SYSOFF[num]; if(off===undefined) return "NOOFF";
                       var stub=mp+BigInt(off);
@@ -1189,6 +1191,7 @@ function run(){
                     RW.write64(qOutL,4n); RW.write64(qOutV,0n);
                     qDoSys(118,3n,0xffffn,0x1008n,qOutV,qOutL);
                     var qgs=RW.read64(SCR), qgv=RW.read32(qOutV)>>>0, qgl=RW.read32(qOutL)>>>0;
+                    plog("X1408S-QCHK","mode="+qMode+" gs=0x"+qgs.toString(16)+" gv=0x"+qgv.toString(16)+" gl="+qgl);
                     ;
                     if(qgs===0n && (qgv&0xffff)===0x5678){
                       ;
