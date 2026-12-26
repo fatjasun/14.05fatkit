@@ -49,6 +49,7 @@ Not tested on every firmware from here. 14.05 was tested on a PS4 Pro.
 - **Mansour (mansoor0x)** - 14.04 kernel work, 14.05 exploit, page
 - **THE GAMING MASTER (gm13j)** - 14.05 host files
 - **SiSTR0 / GoldHEN team** - GoldHEN
+- **Ray Larabie (Typodermic Fonts)** - Pricedown font, used on the 14.05 page (`host/1405/pricedown.ttf`). Free for personal use.
 - Host layout based on the public `ps4-jb` project (built from the work above)
 
 ## License

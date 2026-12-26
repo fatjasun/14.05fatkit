@@ -249,9 +249,109 @@ body.fail #runSteps{display:none!important}
 .rstep{padding:.38rem .95rem;border-radius:999px;font-size:1.02rem;font-weight:700;border:1px solid rgba(255,255,255,.22);color:#c3d2f5;background:rgba(18,57,168,.35)}
 .rstep.active{border-color:#ffe566;color:#ffe566;background:#1239a8;font-weight:700}
 .rstep.done{border-color:#5fe39a;color:#5fe39a;background:rgba(20,90,55,.45)}
+
+/* ===== GTA 6 theme (site look) ===== */
+@font-face{font-family:"Pricedown";src:url("1405/pricedown.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+body{
+  background:#1a0b3d;
+  background:-webkit-linear-gradient(top,#160a36 0%,#34105e 30%,#7b1a6b 52%,#e0357a 70%,#ff7a3d 86%,#ffd34d 100%) fixed;
+  background:linear-gradient(180deg,#160a36 0%,#34105e 30%,#7b1a6b 52%,#e0357a 70%,#ff7a3d 86%,#ffd34d 100%) fixed;
+  color:#fff3e0;
+}
+.gta-sun{position:fixed;left:50%;bottom:2vh;width:54vmin;height:54vmin;margin-left:-27vmin;border-radius:50%;z-index:0;pointer-events:none;
+  background:#ffd34d;
+  background:-webkit-linear-gradient(top,#fff08a 0%,#ffb347 45%,#ff5a8a 80%,#ff2d95 100%);
+  background:linear-gradient(180deg,#fff08a 0%,#ffb347 45%,#ff5a8a 80%,#ff2d95 100%);
+  -webkit-box-shadow:0 0 90px 10px rgba(255,90,138,.6);box-shadow:0 0 90px 10px rgba(255,90,138,.6);opacity:.9}
+.gta-palm{position:fixed;bottom:0;z-index:0;pointer-events:none;width:min(30vmin,260px);height:auto;fill:#12052b;opacity:.9}
+.gta-palm.l{left:0}
+.gta-palm.r{right:0;-webkit-transform:scaleX(-1);transform:scaleX(-1)}
+.wrap{position:relative;z-index:1}
+.ver-pill{background:rgba(16,6,38,.85);border:2px solid #ff3d9a;color:#ffd34d;
+  font:400 1.3rem/1.2 "Pricedown","Arial Black",Impact,sans-serif;letter-spacing:.04em;
+  -webkit-box-shadow:0 0 14px rgba(255,61,154,.7);box-shadow:0 0 14px rgba(255,61,154,.7)}
+#homeCard,#homeInfo,#loader .postjb-card,#loaderInfo,.settings{
+  background:rgba(18,6,42,.87);border:2px solid #ff3d9a;
+  -webkit-box-shadow:0 0 0 1px rgba(255,211,77,.3),0 0 30px rgba(255,61,154,.5);box-shadow:0 0 0 1px rgba(255,211,77,.3),0 0 30px rgba(255,61,154,.5)}
+.settings{border-left:2px solid #ff3d9a;border-radius:0}
+.home-brand{font:400 2.5rem/1 "Pricedown","Arial Black",Impact,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#fff;
+  text-shadow:0 0 16px rgba(255,211,77,.55)}
+.home-brand small{display:block;margin-top:.35rem;font:800 .72rem/1.2 "Segoe UI",system-ui,sans-serif;letter-spacing:.28em;color:#ffb3d9}
+.home-title{
+  font:400 3.9rem/1 "Pricedown","Arial Black",Impact,sans-serif;letter-spacing:.01em;text-transform:uppercase;
+  color:#ffd34d;margin-top:.4rem;
+  background:-webkit-linear-gradient(92deg,#ffd34d 0%,#ff9a3d 38%,#ff3d9a 78%,#ff6ad5 100%);
+  background:linear-gradient(92deg,#ffd34d 0%,#ff9a3d 38%,#ff3d9a 78%,#ff6ad5 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  -webkit-filter:drop-shadow(0 0 12px rgba(255,61,154,.8));filter:drop-shadow(0 0 12px rgba(255,61,154,.8))}
+.home-title .wk{color:#fff;-webkit-text-fill-color:#fff}
+.home-div i{background:#ff3d9a;background:-webkit-linear-gradient(left,rgba(255,61,154,0),#ff3d9a);background:linear-gradient(90deg,rgba(255,61,154,0),#ff3d9a)}
+.home-div i:last-child{-webkit-transform:scaleX(-1);transform:scaleX(-1)}
+#run{
+  background:#ff3d9a;
+  background:-webkit-linear-gradient(92deg,#ffd34d 0%,#ff8a3d 45%,#ff2d95 100%);
+  background:linear-gradient(92deg,#ffd34d 0%,#ff8a3d 45%,#ff2d95 100%);
+  color:#16052f;font:400 2.9rem/1 "Pricedown","Arial Black",Impact,sans-serif;letter-spacing:.05em;text-transform:uppercase;
+  -webkit-box-shadow:0 0 26px rgba(255,61,154,.75),0 6px 0 rgba(90,10,70,.9);box-shadow:0 0 26px rgba(255,61,154,.75),0 6px 0 rgba(90,10,70,.9)}
+#run.retry{background:#ffb347;background:-webkit-linear-gradient(92deg,#ffe66d,#ff9f43);background:linear-gradient(92deg,#ffe66d,#ff9f43)}
+#run.off,#run:disabled{opacity:.5;-webkit-box-shadow:none;box-shadow:none}
+#sub{color:#ffb3d9}
+#homeInfo .label,#loaderInfo .label,.settings .label,.settings .label.slim{color:#ff8ac4}
+.hi-chip{background:rgba(255,61,154,.14);border:1.5px solid #ff3d9a}
+.hi-chip .k{color:#ffd34d}
+.hi-chip b{color:#fff}
+.hi-chip.ok{background:rgba(255,211,77,.18);border-color:#ffd34d}
+.hi-chip.ok .k,.hi-chip.ok b{color:#ffd34d}
+.hi-chip.off b{color:#d9c2f0}
+.settings .opt{background:rgba(255,211,77,.1);border:1.5px solid #ffb347;color:#ffd34d}
+.settings .opt .t{font-family:"Pricedown","Arial Black",Impact,sans-serif;font-size:1.5rem;letter-spacing:.04em}
+.settings .opt .d{color:#ffb3d9}
+.settings .hint{color:#e9d5ff}
+.settings .mini{background:rgba(255,61,154,.15);border:1.5px solid #ff3d9a;color:#ffd34d}
+.settings .mini.on,.settings .mini.model-pick.on{background:#ffd34d;color:#16052f;border-color:#ffd34d}
+.hrow{border-bottom:1px solid rgba(255,255,255,.1)}
+.hrow .hdate{color:#d9c2f0}
+#historyEmpty{color:#d9c2f0}
+#status.pill-run,#statusMsg .pill-run{
+  background:#ff3d9a;
+  background:-webkit-linear-gradient(92deg,#ffd34d 0%,#ff8a3d 45%,#ff2d95 100%);
+  background:linear-gradient(92deg,#ffd34d 0%,#ff8a3d 45%,#ff2d95 100%);
+  color:#16052f;font:400 2.7rem/1 "Pricedown","Arial Black",Impact,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+#successMsg{
+  background:#ff3d9a;
+  background:-webkit-linear-gradient(92deg,#ffd34d 0%,#ff8a3d 45%,#ff2d95 100%);
+  background:linear-gradient(92deg,#ffd34d 0%,#ff8a3d 45%,#ff2d95 100%);
+  color:#16052f;font:400 2.9rem/1 "Pricedown","Arial Black",Impact,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+#elapsedMsg,#msg{color:#ffd34d}
+#msg.ok{color:#ffd34d}
+#msg.bad{color:#ff8a8a}
+#failMsg{background:rgba(255,82,82,.2);border:1px solid rgba(255,82,82,.5);color:#ffd0d0}
+.rstep{border:1px solid rgba(255,61,154,.45);color:#ffc2e2;background:rgba(18,6,42,.55)}
+.rstep.active{border-color:#ffd34d;color:#ffd34d;background:rgba(18,6,42,.8)}
+.rstep.done{border-color:#ffd34d;color:#16052f;background:#ffd34d}
+#footer{color:#fff3e0;text-shadow:0 1px 6px rgba(10,0,30,.9)}
+#footer a{color:#ffd34d}
+@media (max-width:900px){.home-title{font-size:2.6rem}.home-brand{font-size:2rem}}
 </style>
 </head>
 <body>
+<div class="gta-sun" aria-hidden="true"></div>
+<svg class="gta-palm l" viewBox="0 0 200 260" aria-hidden="true">
+  <path d="M96 260 C98 190 104 130 118 84 L128 86 C116 132 112 192 110 260 Z"/>
+  <path d="M122 86 C90 60 50 58 18 78 C54 70 92 78 118 96 Z"/>
+  <path d="M122 86 C120 50 138 18 170 2 C146 28 136 58 130 92 Z"/>
+  <path d="M124 88 C150 60 190 54 200 66 C172 70 148 86 130 100 Z"/>
+  <path d="M120 90 C86 84 44 100 26 124 C52 108 86 100 118 100 Z"/>
+  <path d="M128 90 C150 96 178 120 186 150 C166 126 146 110 128 102 Z"/>
+</svg>
+<svg class="gta-palm r" viewBox="0 0 200 260" aria-hidden="true">
+  <path d="M96 260 C98 190 104 130 118 84 L128 86 C116 132 112 192 110 260 Z"/>
+  <path d="M122 86 C90 60 50 58 18 78 C54 70 92 78 118 96 Z"/>
+  <path d="M122 86 C120 50 138 18 170 2 C146 28 136 58 130 92 Z"/>
+  <path d="M124 88 C150 60 190 54 200 66 C172 70 148 86 130 100 Z"/>
+  <path d="M120 90 C86 84 44 100 26 124 C52 108 86 100 118 100 Z"/>
+  <path d="M128 90 C150 96 178 120 186 150 C166 126 146 110 128 102 Z"/>
+</svg>
 <script>window.__wobAutoStart=false;</script>
 <script>
 window.__mnShowWelcomeNow = function () {
@@ -280,7 +380,7 @@ window.jailbreakSuccess = function () {
     <main class="main">
       <section class="hero card home-panel" id="homeCard">
         <div class="home-deco" aria-hidden="true">
-          <div class="home-brand">mansoor0x<small>PS4 Jailbreak Host</small></div>
+          <div class="home-brand">FATS<small>PS4 Jailbreak Host</small></div>
           <div class="home-title"><span class="wk">PS4</span> 9.00 - 14.05 Jailbreak</div>
           <div class="home-div">
             <i></i>
@@ -313,7 +413,7 @@ window.jailbreakSuccess = function () {
   <main id="loader" hidden>
     <section class="hero card center postjb-card home-panel">
       <div class="home-deco" aria-hidden="true">
-        <div class="home-brand">mansoor0x<small>PS4 Jailbreak Host</small></div>
+        <div class="home-brand">FATS<small>PS4 Jailbreak Host</small></div>
         <div class="home-title" id="titleMsg"><span class="wk">PS4</span> 9.00 - 14.05 Jailbreak</div>
         <div class="home-div">
           <i></i>
