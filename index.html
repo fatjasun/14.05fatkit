@@ -905,7 +905,7 @@ function run(){
                   doSys(194,8n,RLB,0n,0n,0n,pg398++);
                   plog("X1408S-GETRL","rv=0x"+RW.read64(SCR).toString(16)+" cur="+RW.read64(RLB).toString()+" max="+RW.read64(RLB+8n).toString());
                   var pIdx=[];
-                  var pFirst=-1;
+                  var pFirst=-1, pAddr=[], pQ10=[];
                   for(var pc=0; pc<24; pc++){
                     zR(U398,0x60);
                     RW.write32(U398,0);
@@ -916,9 +916,13 @@ function run(){
                     var pxi=(prvP===0n) ? Number(pxx/0x4000n) : -1;
                     if(pFirst<0) pFirst=pxi;
                     pIdx.push(pxi);
-                    if(pxi>=16) break;
+                    pAddr.push("0x"+pxx.toString(16));
+                    pQ10.push("0x"+RW.read64(U398+0x10n).toString(16));
+                    if(pxi===16) break;
                   }
                   plog("X1408S-PERS","n="+pIdx.length+" first="+pFirst+" idx="+pIdx.join(","));
+                  plog("X1408S-PERS-A",pAddr.join(","));
+                  plog("X1408S-PERS-Q",pQ10.join(","));
                   if(pIdx.length===0 || pIdx[pIdx.length-1]!==16){ plog("X1408S-ABORT","pers"); return; }
                   var highMap=[];
                   var highOk=true;
