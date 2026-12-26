@@ -988,7 +988,7 @@ function run(){
                   await wr64only(F+0x18n,SHELL_UC);
                   for(var mbz=0; mbz<0x30; mbz+=8) RW.write64(MB+BigInt(mbz),0n);
                   var SADDR=RBUF+0x7d0n, logFd=-1n;
-                  // xiBryan fix: connect to a closed loopback port (127.0.0.1:1) so connect()
+                  // Fatapotamis_ fix: connect to a closed loopback port (127.0.0.1:1) so connect()
                   // fails immediately. The old target 192.168.0.111:1992 dropped SYNs on other
                   // networks, making this blocking connect() hang the page for minutes after PARKS.
                   RW.write8(SADDR,16); RW.write8(SADDR+1n,2); RW.write8(SADDR+2n,0x00); RW.write8(SADDR+3n,0x01);
@@ -1784,9 +1784,13 @@ document.getElementById("b").onclick=__go;
     if (/DONE|OK|PROVEN|READY|PASS|HIT|WIN|FOUND/i.test(text)) return "ok";
     return "";
   }
+  function saveTail() {
+    try { localStorage.setItem("x1408s_last", lines.slice(-80).join("\n")); } catch (e) {}
+  }
   function addLine(text, forceCls) {
     lines.push(text);
     if (lines.length > LOGMAX) lines.shift();
+    saveTail();
     if (!logEl) return;
     var row = document.createElement("div");
     row.textContent = text;
@@ -1851,6 +1855,18 @@ document.getElementById("b").onclick=__go;
   addLine("MANSOOR0X  //  PS4 14.05  //  GoldHEN", "dim");
   addLine("KEX  app " + (m ? "PS4 browser" : navigator.userAgent || "browser") + "  //  attempt " + window.__kexAttempt, "dim");
   addLine("MANSOOR0X  press START to run", "dim");
+
+  // Show the last lines of the previous run (for example after a console crash).
+  try {
+    var prevTail = localStorage.getItem("x1408s_last");
+    if (prevTail) {
+      localStorage.removeItem("x1408s_last");
+      addLine("---- PREVIOUS RUN (last lines) ----", "warn");
+      var prevLines = prevTail.split("\n");
+      for (var pl = 0; pl < prevLines.length; pl++) { if (prevLines[pl]) addLine(prevLines[pl]); }
+      addLine("---- END PREVIOUS RUN ----", "warn");
+    }
+  } catch (e) {}
 
   if (btn) {
     btn.addEventListener("click", function () {
